@@ -17,6 +17,9 @@ class JJENGINES2EXRCS_API AATreasureChest : public AActor
 		// Sets default values for this actor's properties
 		AATreasureChest();
 
+		UFUNCTION(BlueprintImplementableEvent)
+		void UpdateScore(AActor* ActorReference);
+
 	protected:
 
 		// Treasure Mesh of type static mesh component
@@ -31,17 +34,13 @@ class JJENGINES2EXRCS_API AATreasureChest : public AActor
 
 		UFUNCTION()
 		void OnBeginOverlapComponentEvent(UPrimitiveComponent*
-			OverlappedComponent, AActor* OtherActor,
+			OverlappedComponent, ACharacter* OtherActor,
 			UPrimitiveComponent* OtherComp, int32
 			OtherBodyIndex, bool bFromSweep, const FHitResult&
 			SweepResult);
 
 		UPROPERTY()
-		bool bCollected;
-		
-
-		/*UFUNCTION()
-		virtual void UpdateScore();*/
+		bool bCollected = false;
 
 
 	public:
