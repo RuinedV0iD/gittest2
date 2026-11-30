@@ -49,7 +49,7 @@ void AATreasureChest::Collected()
 }
 
 void AATreasureChest::OnBeginOverlapComponentEvent(UPrimitiveComponent*
-    OverlappedComponent, ACharacter* OtherActor,
+    OverlappedComponent, AActor* OtherActor,
     UPrimitiveComponent* OtherComp, int32
     OtherBodyIndex, bool bFromSweep, const FHitResult&
     SweepResult)
@@ -57,8 +57,9 @@ void AATreasureChest::OnBeginOverlapComponentEvent(UPrimitiveComponent*
 //  if the actor overlaps the hitbox, call on the collected function
     if (Cast<ACharacter>(OtherActor))
     {
-        if (!bCollected) { UpdateScore(OtherActor); }
         Collected();
+        if (!bCollected) { UpdateScore(OtherActor); }
+        
     }
 
 }
